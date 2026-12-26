@@ -9,10 +9,13 @@ export type ToastVariantType = (typeof ToastVariant)[keyof typeof ToastVariant];
 
 export interface AuthUser {
   id: number;
+  employee_code?: string | null;
   name: string;
   username?: string | null;
   email: string;
   role?: string;
+  current_streak?: number;
+  permissions?: readonly string[];
 }
 
 export interface AuthStoreState {
