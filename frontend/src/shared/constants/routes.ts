@@ -7,4 +7,6 @@ export const ROUTES = {
   panelHrd: '/panel/hrd',
   panelDeptHead: '/panel/dept-head',
   panelAdmin: '/panel/admin',
+  aiCenter: '/ai-center',
+  integrations: '/integrations',
 } as const;

@@ -7,4 +7,20 @@ export const QUERY_KEYS = {
     leaves: ['hris', 'leaves'] as const,
     overtimes: ['hris', 'overtimes'] as const,
   },
+  aiCenter: {
+    provider: ['ai', 'provider'] as const,
+    configs: ['ai', 'configs'] as const,
+    prompts: (agentKey?: string) => ['ai', 'prompts', agentKey ?? 'all'] as const,
+    logs: (page: number, agentKey?: string) => ['ai', 'logs', page, agentKey ?? 'all'] as const,
+    memories: ['ai', 'memories'] as const,
+  },
+  integrations: {
+    channels: ['integrations', 'channels'] as const,
+    identities: ['integrations', 'identities'] as const,
+    logs: (page: number, channelType?: string) =>
+      ['integrations', 'logs', page, channelType ?? 'all'] as const,
+  },
+  demo: {
+    state: ['demo', 'state'] as const,
+  },
 };
