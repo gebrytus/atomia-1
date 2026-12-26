@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Models\Permission;
+use App\Models\Role;
 use App\Models\User;
 use App\Services\AI\AiOrchestratorService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -17,8 +19,6 @@ class NineRouterOrchestratorTest extends TestCase
 
     /**
      * Memastikan sinkronisasi /v1/models mengirim Bearer key dan menyimpan model ke ai_providers.
-     *
-     * @return void
      */
     public function test_sync_models_fetches_catalog_and_persists_to_ai_providers(): void
     {
@@ -38,6 +38,14 @@ class NineRouterOrchestratorTest extends TestCase
         ]);
 
         $admin = User::factory()->create(['role' => 'super_admin']);
+        $role = Role::query()->create(['slug' => 'super_admin', 'name' => 'Super Admin']);
+        $permission = Permission::query()->create([
+            'slug' => 'manage_ai',
+            'module' => 'ai',
+            'name' => 'Manage AI',
+        ]);
+        $role->permissions()->attach($permission);
+        $admin->forceFill(['role_id' => $role->getKey()])->save();
 
         $response = $this->actingAs($admin)->postJson('/api/v1/ai/providers/sync-models');
 
@@ -57,8 +65,6 @@ class NineRouterOrchestratorTest extends TestCase
 
     /**
      * Memastikan response_format hanya dikirim ke model cx/* dan fallback berjalan mulus saat primary gagal.
-     *
-     * @return void
      */
     public function test_orchestrator_applies_json_mode_only_to_cx_and_falls_back_on_error(): void
     {
