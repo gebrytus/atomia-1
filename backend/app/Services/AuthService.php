@@ -6,25 +6,23 @@ namespace App\Services;
 
 use App\Models\User;
 use App\Repositories\Interfaces\UserRepositoryInterface;
+use App\Services\Security\SecurityAuditLogger;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Support\Facades\Hash;
 
 class AuthService
 {
     /**
-     * Inisialisasi AuthService dengan repository pengguna.
-     *
-     * @param  UserRepositoryInterface  $userRepository
+     * Inisialisasi AuthService dengan repository pengguna dan SecurityAuditLogger.
      */
     public function __construct(
         private readonly UserRepositoryInterface $userRepository,
+        private readonly SecurityAuditLogger $auditLogger,
     ) {}
 
     /**
-     * Memverifikasi kredensial (username atau email) dan membuat token Sanctum.
+     * Memverifikasi kredensial (username atau email), membuat token Sanctum, dan mencatat jejak audit.
      *
-     * @param  string  $identifier
-     * @param  string  $password
      * @return array{token: string, user: User}
      *
      * @throws AuthenticationException Jika pengguna tidak ditemukan atau kata sandi salah.
@@ -35,10 +33,25 @@ class AuthService
         $user = $this->userRepository->findByIdentifier($normalized);
 
         if ($user === null || ! Hash::check($password, $user->password)) {
+            $this->auditLogger->logAuthEvent(
+                action: 'auth.login_failed',
+                actor: $user,
+                context: ['identifier' => $normalized],
+            );
+
             throw new AuthenticationException('Username, email, atau kata sandi salah.');
         }
 
         $token = $user->createToken('chronodesk-web')->plainTextToken;
+
+        $this->auditLogger->logAuthEvent(
+            action: 'auth.login',
+            actor: $user,
+            context: [
+                'identifier' => $normalized,
+                'role' => $user->role,
+            ],
+        );
 
         return [
             'token' => $token,
@@ -47,13 +60,16 @@ class AuthService
     }
 
     /**
-     * Mencabut token akses yang sedang digunakan oleh pengguna.
-     *
-     * @param  User  $user
-     * @return void
+     * Mencabut token akses yang sedang digunakan oleh pengguna dan mencatat jejak audit.
      */
     public function logout(User $user): void
     {
         $user->currentAccessToken()?->delete();
+
+        $this->auditLogger->logAuthEvent(
+            action: 'auth.logout',
+            actor: $user,
+            context: ['role' => $user->role],
+        );
     }
 }
