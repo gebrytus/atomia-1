@@ -10,22 +10,22 @@ use Illuminate\Http\Resources\Json\JsonResource;
 class AiAgentConfigResource extends JsonResource
 {
     /**
-     * Mengubah data konfigurasi agen AI menjadi representasi API yang aman.
+     * Mengubah konfigurasi satu agen AI menjadi representasi JSON standar API.
      *
-     * @param  Request  $request
      * @return array<string, mixed>
      */
     public function toArray(Request $request): array
     {
         return [
-            'agent_key' => $this->resource['agent_key'],
-            'display_name' => $this->resource['display_name'],
-            'primary_model' => $this->resource['primary_model'],
-            'fallback_model' => $this->resource['fallback_model'],
-            'temperature' => $this->resource['temperature'],
-            'max_tokens' => $this->resource['max_tokens'],
-            'native_json_mode' => $this->resource['native_json_mode'],
-            'is_active' => $this->resource['is_active'],
+            'agent_key' => $this['agent_key'],
+            'display_name' => $this['display_name'],
+            'primary_model' => $this['primary_model'],
+            'fallback_model' => $this['fallback_model'],
+            'temperature' => (float) $this['temperature'],
+            'max_tokens' => (int) $this['max_tokens'],
+            'native_json_mode' => (bool) ($this['native_json_mode'] ?? false),
+            'is_active' => (bool) ($this['is_active'] ?? true),
+            'active_prompt_version' => $this['active_prompt_version'] ?? 1,
         ];
     }
 }
