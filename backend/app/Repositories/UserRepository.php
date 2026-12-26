@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repositories;
 
+use App\Models\Role;
 use App\Models\User;
 use App\Repositories\Interfaces\UserRepositoryInterface;
 
@@ -11,9 +12,6 @@ class UserRepository implements UserRepositoryInterface
 {
     /**
      * Mengambil data pengguna berdasarkan username atau email dari database.
-     *
-     * @param  string  $identifier
-     * @return User|null
      */
     public function findByIdentifier(string $identifier): ?User
     {
@@ -31,7 +29,6 @@ class UserRepository implements UserRepositoryInterface
      * Membuat atau memperbarui data pengguna berdasarkan alamat email.
      *
      * @param  array{name: string, username: string|null, email: string, password: string, role: string}  $attributes
-     * @return User
      */
     public function upsertByEmail(array $attributes): User
     {
@@ -44,6 +41,7 @@ class UserRepository implements UserRepositoryInterface
                     : null,
                 'password' => $attributes['password'],
                 'role' => $attributes['role'],
+                'role_id' => Role::query()->where('slug', $attributes['role'])->value('id'),
             ],
         );
     }
