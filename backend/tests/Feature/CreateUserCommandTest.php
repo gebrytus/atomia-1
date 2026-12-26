@@ -13,8 +13,6 @@ class CreateUserCommandTest extends TestCase
 
     /**
      * Memastikan command chronodesk:create-user dapat membuat akun lokal sesuai role.
-     *
-     * @return void
      */
     public function test_create_user_command_persists_user_with_username_and_role(): void
     {
@@ -35,8 +33,6 @@ class CreateUserCommandTest extends TestCase
 
     /**
      * Memastikan command menolak role di luar daftar resmi.
-     *
-     * @return void
      */
     public function test_create_user_command_rejects_invalid_role(): void
     {

@@ -13,8 +13,6 @@ class NineRouterClient
     /**
      * Mengambil daftar model aktif dari endpoint /v1/models milik server 9Router.
      *
-     * @param  string|null  $baseUrl
-     * @param  string|null  $apiKey
      * @return array<int, array<string, mixed>>
      *
      * @throws NineRouterException Jika API key kosong, koneksi gagal, atau server mengembalikan error.
@@ -54,7 +52,6 @@ class NineRouterClient
     /**
      * Mengirim permintaan chat completion ke 9Router dengan penyesuaian structured JSON per provider.
      *
-     * @param  string  $model
      * @param  array<int, array{role: string, content: string}>  $messages
      * @param  array{temperature?: float, max_tokens?: int, expect_json?: bool, base_url?: string, api_key?: string}  $options
      * @return array{content: string, prompt_tokens: int, completion_tokens: int, raw: array<string, mixed>}
@@ -119,9 +116,6 @@ class NineRouterClient
 
     /**
      * Memeriksa apakah model mendukung response_format json_object secara aman di 9Router.
-     *
-     * @param  string  $model
-     * @return bool
      */
     public function supportsNativeJsonMode(string $model): bool
     {

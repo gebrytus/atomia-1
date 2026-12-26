@@ -10,8 +10,6 @@ class HealthService
 {
     /**
      * Inisialisasi HealthService dengan repository status sistem.
-     *
-     * @param  SystemHealthRepositoryInterface  $healthRepository
      */
     public function __construct(
         private readonly SystemHealthRepositoryInterface $healthRepository,

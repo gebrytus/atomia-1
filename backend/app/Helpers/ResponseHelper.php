@@ -13,11 +13,6 @@ class ResponseHelper
 {
     /**
      * Mengembalikan response JSON sukses standar SOP.
-     *
-     * @param  mixed   $data
-     * @param  string  $message
-     * @param  int     $statusCode
-     * @return JsonResponse
      */
     public static function success(
         mixed $data = null,
@@ -40,12 +35,6 @@ class ResponseHelper
 
     /**
      * Mengembalikan response JSON sukses berhalaman (paginated) standar SOP.
-     *
-     * @param  ResourceCollection    $collection
-     * @param  LengthAwarePaginator  $paginator
-     * @param  string                $message
-     * @param  int                   $statusCode
-     * @return JsonResponse
      */
     public static function paginated(
         ResourceCollection $collection,
@@ -69,10 +58,7 @@ class ResponseHelper
     /**
      * Mengembalikan response JSON error standar SOP.
      *
-     * @param  string                     $message
-     * @param  int                        $statusCode
      * @param  array<string, mixed>|null  $errors
-     * @return JsonResponse
      */
     public static function error(
         string $message = 'Terjadi kesalahan pada server.',

@@ -15,8 +15,6 @@ class HealthController extends Controller
 {
     /**
      * Inisialisasi HealthController dengan HealthService.
-     *
-     * @param  HealthService  $healthService
      */
     public function __construct(
         private readonly HealthService $healthService,
@@ -24,8 +22,6 @@ class HealthController extends Controller
 
     /**
      * Menampilkan status kesehatan API dan koneksi database.
-     *
-     * @return JsonResponse
      */
     public function show(): JsonResponse
     {

@@ -14,8 +14,6 @@ class AuthApiTest extends TestCase
 
     /**
      * Memastikan login tanpa identifier/password mengembalikan 422 standar SOP.
-     *
-     * @return void
      */
     public function test_login_validation_returns_422_sop_envelope(): void
     {
@@ -32,8 +30,6 @@ class AuthApiTest extends TestCase
 
     /**
      * Memastikan login saat akun belum ada atau salah mengembalikan 401 standar SOP.
-     *
-     * @return void
      */
     public function test_login_with_unknown_user_returns_401_sop_error(): void
     {
@@ -52,8 +48,6 @@ class AuthApiTest extends TestCase
 
     /**
      * Memastikan login valid dapat menggunakan email maupun username dan mengembalikan role.
-     *
-     * @return void
      */
     public function test_login_supports_both_email_and_username_and_returns_role(): void
     {

@@ -10,8 +10,6 @@ return new class extends Migration
 {
     /**
      * Membuat tabel Pilar 6: 9Router Multi-LLM Hub, 6 Agents, Prompt Governance & AI Memory (6 Tabel).
-     *
-     * @return void
      */
     public function up(): void
     {
@@ -121,8 +119,6 @@ return new class extends Migration
 
     /**
      * Menghapus tabel Pilar 6 saat rollback.
-     *
-     * @return void
      */
     public function down(): void
     {

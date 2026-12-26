@@ -14,8 +14,6 @@ class DomainMigrationsTest extends TestCase
 
     /**
      * Memastikan seluruh 51 tabel domain pada Pilar 1-7 berhasil termigrasi.
-     *
-     * @return void
      */
     public function test_all_51_domain_tables_exist_after_migration(): void
     {

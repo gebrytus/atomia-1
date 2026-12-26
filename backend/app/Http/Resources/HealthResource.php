@@ -12,7 +12,6 @@ class HealthResource extends JsonResource
     /**
      * Mengubah data status kesehatan sistem menjadi array respons API.
      *
-     * @param  Request  $request
      * @return array<string, mixed>
      */
     public function toArray(Request $request): array

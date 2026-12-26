@@ -10,8 +10,6 @@ return new class extends Migration
 {
     /**
      * Membuat tabel Pilar 2: HRIS Shift, Libur, Absensi, Cuti & Lembur (8 Tabel).
-     *
-     * @return void
      */
     public function up(): void
     {
@@ -167,8 +165,6 @@ return new class extends Migration
 
     /**
      * Menghapus tabel Pilar 2 saat rollback.
-     *
-     * @return void
      */
     public function down(): void
     {

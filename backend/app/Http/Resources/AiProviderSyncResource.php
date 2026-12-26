@@ -12,7 +12,6 @@ class AiProviderSyncResource extends JsonResource
     /**
      * Mengubah hasil sinkronisasi model 9Router menjadi representasi API.
      *
-     * @param  Request  $request
      * @return array<string, mixed>
      */
     public function toArray(Request $request): array

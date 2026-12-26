@@ -10,8 +10,6 @@ class LoginRequest extends FormRequest
 {
     /**
      * Menentukan apakah pemanggil diizinkan mengirim permintaan login.
-     *
-     * @return bool
      */
     public function authorize(): bool
     {

@@ -10,8 +10,6 @@ return new class extends Migration
 {
     /**
      * Membuat tabel Pilar 5: Disiplin (SP1-SP3), Poin, Badges & KPI (6 Tabel).
-     *
-     * @return void
      */
     public function up(): void
     {
@@ -123,8 +121,6 @@ return new class extends Migration
 
     /**
      * Menghapus tabel Pilar 5 saat rollback.
-     *
-     * @return void
      */
     public function down(): void
     {

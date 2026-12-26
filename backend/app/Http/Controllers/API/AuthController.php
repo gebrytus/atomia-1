@@ -19,8 +19,6 @@ class AuthController extends Controller
 {
     /**
      * Inisialisasi AuthController dengan AuthService.
-     *
-     * @param  AuthService  $authService
      */
     public function __construct(
         private readonly AuthService $authService,
@@ -28,9 +26,6 @@ class AuthController extends Controller
 
     /**
      * Memproses login pengguna dengan username atau email dan mengembalikan token Sanctum.
-     *
-     * @param  LoginRequest  $request
-     * @return JsonResponse
      */
     public function login(LoginRequest $request): JsonResponse
     {
@@ -62,9 +57,6 @@ class AuthController extends Controller
 
     /**
      * Menampilkan profil pengguna yang sedang terautentikasi.
-     *
-     * @param  Request  $request
-     * @return JsonResponse
      */
     public function me(Request $request): JsonResponse
     {
@@ -94,9 +86,6 @@ class AuthController extends Controller
 
     /**
      * Mencabut sesi pengguna yang sedang login.
-     *
-     * @param  Request  $request
-     * @return JsonResponse
      */
     public function logout(Request $request): JsonResponse
     {

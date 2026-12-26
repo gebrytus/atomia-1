@@ -43,9 +43,6 @@ class CreateChronoDeskUserCommand extends Command
 
     /**
      * Menjalankan pembuatan akun lokal sesuai input tim.
-     *
-     * @param  UserRepositoryInterface  $userRepository
-     * @return int
      */
     public function handle(UserRepositoryInterface $userRepository): int
     {

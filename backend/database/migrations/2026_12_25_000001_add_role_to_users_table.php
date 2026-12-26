@@ -10,8 +10,6 @@ return new class extends Migration
 {
     /**
      * Menambahkan kolom role ke tabel users untuk routing panel sesuai peran.
-     *
-     * @return void
      */
     public function up(): void
     {
@@ -22,8 +20,6 @@ return new class extends Migration
 
     /**
      * Menghapus kolom role dari tabel users saat rollback.
-     *
-     * @return void
      */
     public function down(): void
     {

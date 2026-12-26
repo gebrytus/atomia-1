@@ -12,7 +12,6 @@ class AuthSessionResource extends JsonResource
     /**
      * Mengubah hasil autentikasi menjadi respons sesi terstandar.
      *
-     * @param  Request  $request
      * @return array<string, mixed>
      */
     public function toArray(Request $request): array

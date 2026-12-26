@@ -10,8 +10,6 @@ return new class extends Migration
 {
     /**
      * Membuat tabel Pilar 3: Skill Matrix, Project, Milestone & 30-Day Task Engine (9 Tabel).
-     *
-     * @return void
      */
     public function up(): void
     {
@@ -174,8 +172,6 @@ return new class extends Migration
 
     /**
      * Menghapus tabel Pilar 3 saat rollback.
-     *
-     * @return void
      */
     public function down(): void
     {

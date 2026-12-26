@@ -10,9 +10,6 @@ class NineRouterException extends RuntimeException
 {
     /**
      * Membuat exception khusus kegagalan komunikasi atau respons 9Router.
-     *
-     * @param  string  $message
-     * @param  int  $statusCode
      */
     public function __construct(
         string $message,

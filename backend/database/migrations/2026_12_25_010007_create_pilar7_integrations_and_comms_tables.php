@@ -10,8 +10,6 @@ return new class extends Migration
 {
     /**
      * Membuat tabel Pilar 7: Omnichannel Bot, GitHub/GitLab Sync & Komunikasi (8 Tabel).
-     *
-     * @return void
      */
     public function up(): void
     {
@@ -153,8 +151,6 @@ return new class extends Migration
 
     /**
      * Menghapus tabel Pilar 7 saat rollback.
-     *
-     * @return void
      */
     public function down(): void
     {

@@ -10,8 +10,6 @@ class HealthApiTest extends TestCase
 {
     /**
      * Memastikan endpoint /api/v1/health mengembalikan format JSON standar SOP.
-     *
-     * @return void
      */
     public function test_health_endpoint_returns_standard_sop_envelope(): void
     {
@@ -37,8 +35,6 @@ class HealthApiTest extends TestCase
 
     /**
      * Memastikan endpoint terproteksi mengembalikan format 401 standar SOP saat belum login.
-     *
-     * @return void
      */
     public function test_unauthenticated_auth_me_returns_sop_401_envelope(): void
     {

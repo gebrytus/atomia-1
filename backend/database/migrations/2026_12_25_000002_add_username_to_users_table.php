@@ -10,8 +10,6 @@ return new class extends Migration
 {
     /**
      * Menambahkan kolom username unik ke tabel users untuk login dengan username atau email.
-     *
-     * @return void
      */
     public function up(): void
     {
@@ -22,8 +20,6 @@ return new class extends Migration
 
     /**
      * Menghapus kolom username dari tabel users saat rollback.
-     *
-     * @return void
      */
     public function down(): void
     {

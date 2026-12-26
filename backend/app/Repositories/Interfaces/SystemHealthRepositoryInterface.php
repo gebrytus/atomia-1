@@ -8,8 +8,6 @@ interface SystemHealthRepositoryInterface
 {
     /**
      * Memeriksa apakah koneksi database aktif dan dapat diakses.
-     *
-     * @return bool
      */
     public function isDatabaseConnected(): bool;
 }

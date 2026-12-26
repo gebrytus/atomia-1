@@ -11,8 +11,6 @@ class SystemHealthRepository implements SystemHealthRepositoryInterface
 {
     /**
      * Memeriksa koneksi database melalui PDO aktif.
-     *
-     * @return bool
      */
     public function isDatabaseConnected(): bool
     {
