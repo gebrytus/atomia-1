@@ -9,12 +9,16 @@ use Illuminate\Database\Seeder;
 class DatabaseSeeder extends Seeder
 {
     /**
-     * Menjalankan seeder utama aplikasi.
-     *
-     * @return void
+     * Menjalankan seluruh seeder domain realistis perusahaan, HRIS, RBAC, dan proyek 30 hari.
      */
     public function run(): void
     {
-        // Seeder domain resmi akan dipanggil di sini setelah migrasi 51 tabel selesai.
+        $this->call([
+            OrganizationSeeder::class,
+            RbacSeeder::class,
+            EmployeeAndSkillSeeder::class,
+            HrisShiftHolidayLeaveSeeder::class,
+            SampleProjectAndRulesSeeder::class,
+        ]);
     }
 }
