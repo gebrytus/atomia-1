@@ -56,3 +56,19 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## API Organisasi (RZ-05)
+
+Semua endpoint berikut memakai prefix `/api/v1`, token Sanctum (`Authorization: Bearer <token>`), dan permission RBAC. Jalankan `php artisan db:seed --class=OrganizationPermissionSeeder` setelah migrasi untuk menyiapkan permission dan role `super_admin`, `hrd`, serta `dept_head`. Akun dengan role tersebut mendapat `role_id` saat dibuat lewat `chronodesk:create-user`.
+
+| Resource | Endpoint | Permission |
+| --- | --- | --- |
+| Perusahaan dan kebijakan | `GET/POST /companies`, `GET/PUT/PATCH/DELETE /companies/{company}` | `companies.view/create/update/delete` |
+| Cabang | `GET/POST /branches`, `GET/PUT/PATCH/DELETE /branches/{branch}` | `branches.view/create/update/delete` |
+| Departemen | `GET/POST /departments`, `GET/PUT/PATCH/DELETE /departments/{department}` | `departments.view/create/update/delete` |
+
+Endpoint daftar mendukung `page`, `per_page` (1–100), `search`, dan filter resource. Response daftar mencakup metadata pagination. HRD dan kepala departemen dibatasi ke `company_id` miliknya; super admin dapat melihat semua perusahaan.
+
+API selalu mengirim JSON. `200` menandakan request berhasil, `201` data berhasil dibuat, `401` token tidak valid atau tidak ada, `403` izin ditolak, `404` resource/route tidak ditemukan, `405` method tidak didukung, `409` konflik data, `413` request terlalu besar, `415` format request tidak didukung, `422` validasi gagal, `429` batas request tercapai, `500` error server, `502` kegagalan layanan eksternal, dan `503` layanan sementara tidak tersedia. Error memakai bentuk `{ "status": false, "message": "...", "errors": { ... } }` bila ada rincian validasi. Detail exception internal tidak dikirim ke client.
+
+Data kebijakan perusahaan mencakup `timezone`, `dispatch_time`, `pull_ahead_cutoff_time`, `report_deadline_time`, dan `dispute_window_hours`. Cabang memakai kode unik dalam perusahaan serta data alamat dan geofence. Departemen memakai `company_id`, `branch_id` opsional, `parent_id` opsional, dan `head_user_id` opsional; relasi cabang, induk, dan kepala harus berasal dari perusahaan yang sama. Perubahan dicatat ke `security_audit_logs`.

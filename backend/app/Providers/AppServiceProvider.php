@@ -6,8 +6,10 @@ namespace App\Providers;
 
 use App\Repositories\AiRepository;
 use App\Repositories\Interfaces\AiRepositoryInterface;
+use App\Repositories\Interfaces\OrganizationRepositoryInterface;
 use App\Repositories\Interfaces\SystemHealthRepositoryInterface;
 use App\Repositories\Interfaces\UserRepositoryInterface;
+use App\Repositories\OrganizationRepository;
 use App\Repositories\SystemHealthRepository;
 use App\Repositories\UserRepository;
 use Illuminate\Database\Eloquent\Model;
@@ -17,8 +19,6 @@ class AppServiceProvider extends ServiceProvider
 {
     /**
      * Mendaftarkan binding interface Repository ke implementasinya.
-     *
-     * @return void
      */
     public function register(): void
     {
@@ -36,12 +36,15 @@ class AppServiceProvider extends ServiceProvider
             AiRepositoryInterface::class,
             AiRepository::class,
         );
+
+        $this->app->bind(
+            OrganizationRepositoryInterface::class,
+            OrganizationRepository::class,
+        );
     }
 
     /**
      * Konfigurasi proteksi model agar query tetap efisien sesuai SOP.
-     *
-     * @return void
      */
     public function boot(): void
     {
