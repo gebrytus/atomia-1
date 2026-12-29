@@ -29,4 +29,8 @@ export const QUERY_KEYS = {
   blockers: {
     all: ['blockers'] as const,
   },
+  disputes: {
+    list: ['disputes', 'list'] as const,
+    eligible: ['disputes', 'eligible'] as const,
+  },
 };
